@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missão Artemis | NASA</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+            background:
+                radial-gradient(circle at top,
+                    #1b263b 0%,
+                    #0d1b2a 45%,
+                    #050b14 100%);
+
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background: rgba(5, 11, 20, 0.88);
+
+            backdrop-filter: blur(12px);
+
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 70px;
+
+            filter:
+                drop-shadow(0 0 10px rgba(212, 175, 55, 0.35));
+        }
+
+        .title-group h1 {
+            font-size: 2rem;
+            color: #d4af37;
+        }
+
+        .title-group p {
+            color: #cbd5e1;
+        }
+
+        /* MENU */
+
+        nav a {
+            text-decoration: none;
+            color: #f8fafc;
+
+            margin-left: 20px;
+
+            transition: 0.3s;
+
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 90vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            padding: 40px 20px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero h2 {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            line-height: 1.1;
+
+            background: linear-gradient(to right,
+                    #d4af37,
+                    #f8fafc);
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 35px;
+            line-height: 1.8;
+        }
+
+        /* BOTÃO */
+
+        .hero-btn {
+            display: inline-block;
+
+            padding: 15px 35px;
+
+            background: linear-gradient(135deg,
+                    #d4af37,
+                    #b8860b);
+
+            color: #ffffff;
+
+            text-decoration: none;
+
+            border-radius: 50px;
+
+            font-weight: bold;
+            letter-spacing: 1px;
+
+            transition: 0.3s;
+
+            box-shadow:
+                0 0 20px rgba(212, 175, 55, 0.25);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 0 30px rgba(212, 175, 55, 0.45);
+        }
+
+        /* INFO */
+
+        .info-section {
+            padding: 80px 20px;
+        }
+
+        .info-container {
+            max-width: 1100px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background:
+                rgba(255, 255, 255, 0.04);
+
+            border:
+                1px solid rgba(212, 175, 55, 0.15);
+
+            padding: 35px;
+
+            border-radius: 20px;
+
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+
+            border-color:
+                rgba(212, 175, 55, 0.45);
+
+            box-shadow:
+                0 0 25px rgba(212, 175, 55, 0.12);
+        }
+
+        .card h3 {
+            color: #d4af37;
+            margin-bottom: 18px;
+            font-size: 1.6rem;
+        }
+
+        .card p {
+            color: #dbe4ee;
+            line-height: 1.8;
+        }
+
+        /* GALERIA */
+
+        .gallery-section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .gallery-section h2 {
+            font-size: 2.8rem;
+            color: #d4af37;
+            margin-bottom: 50px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+
+            gap: 25px;
+
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .gallery-card {
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 20px;
+
+            border:
+                1px solid rgba(212, 175, 55, 0.18);
+
+            transition: 0.4s;
+        }
+
+        .gallery-card:hover {
+            box-shadow:
+                0 0 30px rgba(212, 175, 55, 0.18);
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 380px;
+
+            object-fit: cover;
+
+            transition: 0.5s;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+
+            width: 100%;
+            padding: 25px;
+
+            background:
+                linear-gradient(to top,
+                    rgba(0, 0, 0, 0.95),
+                    transparent);
+
+            text-align: left;
+        }
+
+        .overlay h4 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+
+            color: #f8fafc;
+        }
+
+        .overlay p {
+            color: #cbd5e1;
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 60px;
+
+            text-align: center;
+
+            padding: 35px 20px;
+
+            background: #050b14;
+
+            border-top:
+                1px solid rgba(212, 175, 55, 0.15);
+
+            color: #94a3b8;
+        }
+
+        footer span {
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        /* RESPONSIVO */
+
+        @media(max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .gallery img {
+                height: 260px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo-area">
+
+            <img src="{{ url_for('static', filename='images/artemis_logo.png') }}"
+                alt="Logo Artemis"
+                class="logo">
+
+            <div class="title-group">
+                <h1>Missão Artemis</h1>
+                <p>O retorno da humanidade à Lua</p>
+            </div>
+
+        </div>
+
+        <nav>
+            <a href="#">Início</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#galeria">Galeria</a>
+        </nav>
+
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h2>Explorando o Futuro da Humanidade no Espaço</h2>
+
+            <p>
+                A Missão Artemis representa uma nova era da exploração espacial.
+                Liderada pela NASA, a iniciativa busca levar astronautas novamente à Lua,
+                desenvolver tecnologias sustentáveis e preparar futuras missões tripuladas para Marte.
+            </p>
+
+            <a href="#galeria" class="hero-btn">
+                Explorar Missão
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- INFO -->
+
+    <section class="info-section" id="sobre">
+
+        <div class="info-container">
+
+            <div class="card">
+                <h3>Objetivo Principal</h3>
+
+                <p>
+                    Retornar seres humanos à superfície lunar após décadas,
+                    estabelecendo uma presença sustentável na Lua.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Tecnologia Espacial</h3>
+
+                <p>
+                    A missão utiliza tecnologias avançadas como o foguete SLS
+                    e a cápsula Orion para ampliar a exploração espacial.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Missões Futuras</h3>
+
+                <p>
+                    Artemis será fundamental para preparar futuras viagens
+                    tripuladas ao planeta Marte.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- GALERIA -->
+
+    <section class="gallery-section" id="galeria">
+
+        <h2>Galeria da Missão</h2>
+
+        <div class="gallery">
+
+            <div class="gallery-card">
+
+                <img src="{{ url_for('static', filename='images/Artemis.png') }}"
+                    alt="Foguete Artemis">
+
+                <div class="overlay">
+                    <h4>Foguete Artemis</h4>
+
+                    <p>
+                        Sistema espacial desenvolvido para levar astronautas novamente à Lua.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="gallery-card">
+
+                <img src="{{ url_for('static', filename='images/missao.png') }}"
+                    alt="Missão Artemis">
+
+                <div class="overlay">
+                    <h4>Exploração Lunar</h4>
+
+                    <p>
+                        A nova geração de missões espaciais rumo à exploração profunda.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            Projeto educacional desenvolvido com Flask + HTML + CSS
+        </p>
+
+        <p>
+            Criado por <span>Cauã Kambetunava Lima</span> • Redes SESI A
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
